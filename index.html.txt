@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Love QLL forever 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+            100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        }
+
+        .password-screen {
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            z-index: 1;
+        }
+
+        .photo-screen {
+            display: none;
+            animation: zoomIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes zoomIn {
+            from { 
+                opacity: 0; 
+                transform: scale(0.3) rotate(-10deg); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg); 
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 18px;
+            border: 3px solid #ecf0f1;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 2;
+        }
+
+        .password-input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-size: 16px;
+            display: none;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hint {
+            font-size: 14px;
+            color: #95a5a6;
+            margin-top: 20px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .photo {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo:hover {
+            transform: scale(1.05);
+        }
+
+        .music-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .music-controls:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .password-input, .submit-btn {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+
+        /* 成功动画 */
+        .success-animation {
+            animation: successPulse 0.6s ease-in-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 飘落的心形背景 -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- 密码输入界面 -->
+    <div class="container password-screen" id="passwordScreen">
+        <h1>🔐 Happy Birthday 🔐</h1>
+        <p class="subtitle">输入密码</p>
+        
+        <input type="password" class="password-input" id="passwordInput" placeholder="✨ 请输入访问密码 ✨">
+        <button class="submit-btn" id="submitBtn" onclick="checkPassword()">
+            <span id="btnText">🚀 开启惊喜</span>
+        </button>
+        
+        <div class="error-message" id="errorMessage">
+            ❌ 密码错误，请重新输入！
+        </div>
+        
+        <div class="hint">
+            💡 小提示：这是一个特殊的日期<br>
+            🎵 准备好耳机，有美妙的音乐等着你
+        </div>
+    </div>
+
+    <!-- 图片显示界面 -->
+    <div class="container photo-screen" id="photoScreen">
+        <div class="success-message">🎉 密码正确！欢迎来到专属空间 🎉</div>
+        
+        <div class="photo-container">
+            <img src="photo.jpg" alt="给你的信" class="photo" id="photo" onerror="handleImageError()">
+            <button class="music-controls" id="musicBtn" onclick="toggleMusic()" title="播放/暂停音乐">
+                <span id="musicIcon">⏸️</span>
+            </button>
+        </div>
+        
+        <h1>💖  💖</h1>
+        <p style="color: #7f8c8d; font-size: 18px; line-height: 1.6;">
+           生日快乐<br>
+            希望你一直开心 ❤️
+        </p>
+    </div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+        <source src="music.ogg" type="audio/ogg">
+        <source src="music.wav" type="audio/wav">
+        🎵 您的浏览器不支持音频播放，但图片依然可以正常查看～
+    </audio>
+
+    <script>
+        // ==================== 配置区域 ====================
+        const CONFIG = {
+            CORRECT_PASSWORD: "061015",       // 🔑 密码已设置为061015
+            MUSIC_VOLUME: 0.6,               // 🔊 音乐音量 (0-1)
+            SHOW_HINTS: true,                // 💡 是否显示提示
+            AUTO_PLAY_MUSIC: false           // 🎵 是否自动播放音乐
+        };
+
+        // ==================== 获取DOM元素 ====================
+        const elements = {
+            passwordScreen: document.getElementById('passwordScreen'),
+            photoScreen: document.getElementById('photoScreen'),
+            passwordInput: document.getElementById('passwordInput'),
+            errorMessage: document.getElementById('errorMessage'),
+            submitBtn: document.getElementById('submitBtn'),
+            btnText: document.getElementById('btnText'),
+            bgMusic: document.getElementById('bgMusic'),
+            musicBtn: document.getElementById('musicBtn'),
+            musicIcon: document.getElementById('musicIcon'),
+            floatingHearts: document.getElementById('floatingHearts')
+        };
+
+        // ==================== 初始化 ====================
+        let isMusicPlaying = false;
+        let failedAttempts = 0;
+
+        // 设置音乐音量
+        elements.bgMusic.volume = CONFIG.MUSIC_VOLUME;
+
+        // ==================== 主要函数 ====================
+
+        /**
+         * 检查密码
+         */
+        async function checkPassword() {
+            const inputPassword = elements.passwordInput.value.trim();
+            
+            if (!inputPassword) {
+                showError("请输入密码后再试哦～");
+                return;
+            }
+
+            // 显示加载状态
+            setButtonLoading(true);
+
+            // 模拟网络延迟，增加仪式感
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            if (inputPassword === CONFIG.CORRECT_PASSWORD) {
+                handleCorrectPassword();
+            } else {
+                handleWrongPassword();
+            }
+
+            setButtonLoading(false);
+        }
+
+        /**
+         * 处理密码正确的情况
+         */
+        function handleCorrectPassword() {
+            // 清除错误信息
+            hideError();
+            
+            // 成功动画
+            elements.passwordScreen.classList.add('success-animation');
+            
+            // 创建庆祝特效
+            createCelebrationEffect();
+            
+            setTimeout(() => {
+                // 切换界面
+                elements.passwordScreen.style.display = 'none';
+                elements.photoScreen.style.display = 'block';
+                
+                // 播放音乐
+                if (CONFIG.AUTO_PLAY_MUSIC) {
+                    playMusic();
+                }
+                
+                // 开始飘心动画
+                startFloatingHearts();
+                
+                // 记录访问状态
+                sessionStorage.setItem('secret_accessed', 'true');
+                localStorage.setItem('last_access_time', new Date().toISOString());
+                
+            }, 600);
+        }
+
+        /**
+         * 处理密码错误的情况
+         */
+        function handleWrongPassword() {
+            failedAttempts++;
+            
+            // 显示错误信息
+            showError(`密码错误！您已尝试 ${failedAttempts} 次`);
+            
+            // 清空输入框
+            elements.passwordInput.value = '';
+            elements.passwordInput.focus();
+            
+            // 添加抖动效果
+            elements.passwordScreen.style.animation = 'shake 0.6s ease-in-out';
+            setTimeout(() => {
+                elements.passwordScreen.style.animation = '';
+            }, 600);
+            
+            // 连续错误3次后的特殊处理
+            if (failedAttempts >= 3) {
+                elements.errorMessage.innerHTML = `
+                    ⚠️ 多次密码错误！<br>
+                    💡 提示：试试那个特殊的日期？
+                `;
+            }
+        }
+
+        /**
+         * 播放音乐
+         */
+        function playMusic() {
+            elements.bgMusic.play()
+                .then(() => {
+                    isMusicPlaying = true;
+                    elements.musicIcon.textContent = '⏸️';
+                    console.log('🎵 音乐开始播放');
+                })
+                .catch(error => {
+                    console.log('❌ 音乐播放失败:', error);
+                    alert('🎵 音乐自动播放被浏览器阻止\n点击右上角按钮手动播放');
+                });
+        }
+
+        /**
+         * 暂停音乐
+         */
+        function pauseMusic() {
+            elements.bgMusic.pause();
+            isMusicPlaying = false;
+            elements.musicIcon.textContent = '▶️';
+        }
+
+        /**
+         * 切换音乐播放/暂停
+         */
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        }
+
+        /**
+         * 设置按钮加载状态
+         */
+        function setButtonLoading(isLoading) {
+            if (isLoading) {
+                elements.btnText.innerHTML = '<div class="loading"></div>验证中...';
+                elements.submitBtn.disabled = true;
+                elements.submitBtn.style.opacity = '0.7';
+            } else {
+                elements.btnText.textContent = '🚀 开启惊喜';
+                elements.submitBtn.disabled = false;
+                elements.submitBtn.style.opacity = '1';
+            }
+        }
+
+        /**
+         * 显示错误信息
+         */
+        function showError(message) {
+            elements.errorMessage.innerHTML = message;
+            elements.errorMessage.style.display = 'block';
+            
+            // 3秒后自动隐藏
+            setTimeout(hideError, 3000);
+        }
+
+        /**
+         * 隐藏错误信息
+         */
+        function hideError() {
+            elements.errorMessage.style.display = 'none';
+        }
+
+        /**
+         * 创建庆祝特效
+         */
+        function createCelebrationEffect() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createHeart(Math.random() * window.innerWidth, Math.random() * window.innerHeight, true);
+                }, i * 100);
+            }
+        }
+
+        /**
+         * 开始飘心动画
+         */
+        function startFloatingHearts() {
+            // 每2秒创建一个新的心形
+            setInterval(() => {
+                createHeart();
+            }, 2000);
+        }
+
+        /**
+         * 创建心形元素
+         */
+        function createHeart(x = null, y = null, isCelebration = false) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['💖', '💕', '💗', '💓', '💝'][Math.floor(Math.random() * 5)];
+            
+            // 设置位置
+            if (x !== null && y !== null) {
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+            } else {
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = window.innerHeight + 'px';
+            }
+            
+            // 设置动画持续时间
+            const duration = isCelebration ? Math.random() * 2 + 1 : Math.random() * 3 + 4;
+            heart.style.animationDuration = duration + 's';
+            
+            // 设置大小
+            const size = isCelebration ? Math.random() * 30 + 20 : Math.random() * 20 + 15;
+            heart.style.fontSize = size + 'px';
+            
+            elements.floatingHearts.appendChild(heart);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, duration * 1000);
+        }
+
+        /**
+         * 处理图片加载错误
+         */
+        function handleImageError() {
+            const photo = document.getElementById('photo');
+            photo.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWbvueJh+aaguaXtuS4jeWPr+eUqDwvdGV4dD48L3N2Zz4=';
+            photo.alt = '图片加载失败';
+            
+            // 添加提示信息
+            const container = document.querySelector('.photo-container');
+            const errorTip = document.createElement('p');
+            errorTip.textContent = '📷 图片加载失败，请检查图片文件是否存在';
+            errorTip.style.color = '#e74c3c';
+            errorTip.style.marginTop = '10px';
+            errorTip.id = 'imageErrorTip';
+            container.appendChild(errorTip);
+        }
+
+        // ==================== 事件监听器 ====================
+
+        // 回车键提交
+        elements.passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // 输入框获得焦点时隐藏错误信息
+        elements.passwordInput.addEventListener('focus', hideError);
+
+        // 音乐结束时的处理
+        elements.bgMusic.addEventListener('ended', function() {
+            isMusicPlaying = false;
+            elements.musicIcon.textContent = '▶️';
+        });
+
+        // 页面可见性改变时的处理
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // 页面隐藏时暂停音乐
+                if (isMusicPlaying) {
+                    elements.bgMusic.pause();
+                }
+            } else {
+                // 页面显示时恢复音乐（如果之前在播放）
+                if (isMusicPlaying && !elements.bgMusic.paused) {
+                    elements.bgMusic.play().catch(e => console.log('恢复播放失败'));
+                }
+            }
+        });
+
+        // ==================== 页面加载完成后的初始化 ====================
+
+        window.addEventListener('load', function() {
+            console.log('🎉 神秘相册加载完成！');
+            
+            // 检查是否已经访问过
+            if (sessionStorage.getItem('secret_accessed') === 'true') {
+                console.log('检测到之前的访问记录');
+            }
+            
+            // 聚焦到密码输入框
+            elements.passwordInput.focus();
+            
+            // 预加载音频
+            elements.bgMusic.load();
+            
+            // 添加一些初始的心形
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createHeart(), i * 1000);
+            }
+        });
+
+        // 添加抖动动画CSS
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0) rotate(0deg); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-8px) rotate(-1deg); }
+                20%, 40%, 60%, 80% { transform: translateX(8px) rotate(1deg); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        // ==================== 工具函数 ====================
+
+        /**
+         * 格式化时间
+         */
+        function formatTime(date) {
+            return date.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        /**
+         * 调试信息
+         */
+        function debugInfo() {
+            console.log('🔧 调试信息:');
+            console.log('- 当前密码:', CONFIG.CORRECT_PASSWORD);
+            console.log('- 音乐音量:', CONFIG.MUSIC_VOLUME);
+            console.log('- 失败次数:', failedAttempts);
+            console.log('- 音乐状态:', isMusicPlaying ? '播放中' : '已暂停');
+        }
+
+        // 在控制台输出调试命令
+        console.log('💡 提示：输入 debugInfo() 查看调试信息');
+    </script>
+</body>
+</html>
